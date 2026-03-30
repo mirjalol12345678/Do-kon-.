@@ -1,0 +1,697 @@
+﻿<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Do'kon - Mijoz</title>
+  <style>
+    :root {
+      --primary: #178f7a;
+      --primary-dark: #0f6d5c;
+      --danger: #d6453d;
+      --bg: #f4f6f8;
+      --text: #1f1f1f;
+      --muted: #7a7a73;
+      --glass: rgba(255, 255, 255, 0.6);
+      --glass-strong: rgba(255, 255, 255, 0.75);
+      --line: rgba(255, 255, 255, 0.6);
+      --shadow: 0 20px 60px rgba(31, 38, 135, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #eef2f3, #f7f7f5);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(23, 143, 122, 0.18), transparent 50%),
+        radial-gradient(circle at 90% 30%, rgba(60, 130, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 40% 90%, rgba(255, 208, 100, 0.18), transparent 55%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .app {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 18px 120px;
+    }
+
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+    }
+
+    .header {
+      padding: 16px 20px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .shop {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shop-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--primary-dark);
+      overflow: hidden;
+    }
+
+    .shop-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .shop-logo.has-image img { display: block; }
+    .shop-logo.has-image span { display: none; }
+
+    .shop-name {
+      font-size: 20px;
+      font-weight: 700;
+      max-width: 100%;
+      word-break: break-word;
+      line-height: 1.15;
+    }
+
+    .shop-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .content {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .product-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    }
+
+    .product-card {
+      border-radius: 18px;
+      padding: 14px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .product-thumb {
+      width: 100%;
+      height: 96px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.8);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .product-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .subtle { font-size: 12px; color: var(--muted); }
+
+    .price { font-weight: 700; }
+
+    .product-input {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+
+    .product-input input { flex: 1 1 140px; min-width: 110px; }
+    .product-input select { width: 58px; }
+    .product-input .btn { white-space: nowrap; padding: 9px 12px; flex: 1 1 100%; width: 100%; }
+
+    .price-line {
+      text-align: center;
+      width: 100%;
+      font-weight: 600;
+    }
+
+    input, select {
+      border: 1px solid var(--line);
+      background: var(--glass-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn.secondary {
+      background: var(--glass-strong);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn.small { padding: 8px 12px; font-size: 13px; }
+
+    .card {
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line);
+    }
+
+    .thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.7);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--primary-dark);
+      overflow: hidden;
+    }
+
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .total-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .total-amount {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .code-box {
+      margin-top: 4px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .code-value {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .thank-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(23, 143, 122, 0.14);
+      border: 1px solid rgba(23, 143, 122, 0.35);
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line);
+    }
+
+    .history-item .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 600px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .cart-item { grid-template-columns: 1fr; }
+      .total-bar { flex-direction: column; align-items: flex-start; }
+      .header { align-items: flex-start; }
+      .shop { width: 100%; }
+      .product-input { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 760px) {
+      .product-input .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header glass">
+      <div class="shop">
+        <div class="shop-logo" id="shopLogo">
+          <span id="shopLogoText">D</span>
+          <img id="shopLogoImg" alt="Do'kon logosi" />
+        </div>
+        <div>
+          <div class="shop-name" id="shopName">Do'kon</div>
+          <div class="shop-sub">Mijoz oynasi</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="code-box hidden" id="codeBox">
+        <div class="subtle">Sizning kodingiz</div>
+        <div class="code-value" id="codeValue">0000</div>
+      </div>
+      <div class="subtle" id="lastCode"></div>
+      <div class="thank-box hidden" id="thankBox">Bizni tanlaganingiz uchun rahmat!</div>
+      <section class="card glass">
+        <h3>Kodlar tarixi</h3>
+        <div id="historyList" class="list"></div>
+      </section>
+      <div class="product-grid" id="productGrid"></div>
+      <section class="card glass">
+        <h3>Savat</h3>
+        <div id="cartList" class="list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="total-bar glass">
+    <div>
+      <div class="subtle">Jami</div>
+      <div class="total-amount" id="totalAmount">0 so'm</div>
+    </div>
+    <button class="btn" id="checkoutBtn">Sotib olish</button>
+  </div>
+
+<script>
+  const STORAGE = {
+    shopName: "shop_name",
+    shopLogo: "shop_logo",
+    products: "products",
+    orders: "orders",
+    lastOrder: "last_order_code",
+    orderHistory: "customer_order_history",
+    thanks: "customer_thanked_codes"
+  };
+
+  const state = {
+    products: [],
+    orders: [],
+    cart: [],
+    productsRaw: "",
+    shopName: "",
+    shopLogo: "",
+    history: [],
+    thanked: []
+  };
+
+  const ui = {
+    shopName: document.getElementById("shopName"),
+    shopLogo: document.getElementById("shopLogo"),
+    shopLogoImg: document.getElementById("shopLogoImg"),
+    shopLogoText: document.getElementById("shopLogoText"),
+    productGrid: document.getElementById("productGrid"),
+    cartList: document.getElementById("cartList"),
+    totalAmount: document.getElementById("totalAmount"),
+    checkoutBtn: document.getElementById("checkoutBtn"),
+    codeBox: document.getElementById("codeBox"),
+    codeValue: document.getElementById("codeValue"),
+    lastCode: document.getElementById("lastCode"),
+    historyList: document.getElementById("historyList"),
+    thankBox: document.getElementById("thankBox")
+  };
+
+  function formatNumber(value) {
+    const n = Math.round(Number(value) || 0);
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+
+  function formatPrice(value) {
+    return formatNumber(value) + " so'm";
+  }
+
+  function formatWeight(kg) {
+    if (kg >= 1) {
+      const val = parseFloat(kg.toFixed(3)).toString();
+      return val + " kg";
+    }
+    return Math.round(kg * 1000) + " g";
+  }
+
+  function getInitial(name) {
+    const text = (name || "").trim();
+    return text ? text.charAt(0).toUpperCase() : "D";
+  }
+
+  function applyLogo(name, logo) {
+    ui.shopLogoText.textContent = getInitial(name);
+    if (logo) {
+      ui.shopLogo.classList.add("has-image");
+      ui.shopLogoImg.src = logo;
+    } else {
+      ui.shopLogo.classList.remove("has-image");
+      ui.shopLogoImg.removeAttribute("src");
+    }
+  }
+
+  function loadShop() {
+    const name = localStorage.getItem(STORAGE.shopName) || "Do'kon";
+    const logo = localStorage.getItem(STORAGE.shopLogo) || "";
+    state.shopName = name;
+    state.shopLogo = logo;
+    ui.shopName.textContent = name;
+    applyLogo(name, logo);
+  }
+
+  function loadProducts() {
+    const raw = localStorage.getItem(STORAGE.products) || "[]";
+    state.productsRaw = raw;
+    state.products = JSON.parse(raw);
+  }
+
+  function loadOrders() {
+    state.orders = JSON.parse(localStorage.getItem(STORAGE.orders) || "[]");
+  }
+
+  function saveOrders() {
+    localStorage.setItem(STORAGE.orders, JSON.stringify(state.orders));
+  }
+
+  function loadHistory() {
+    state.history = JSON.parse(localStorage.getItem(STORAGE.orderHistory) || "[]");
+  }
+
+  function saveHistory() {
+    localStorage.setItem(STORAGE.orderHistory, JSON.stringify(state.history));
+  }
+
+  function loadThanks() {
+    state.thanked = JSON.parse(localStorage.getItem(STORAGE.thanks) || "[]");
+  }
+
+  function saveThanks() {
+    localStorage.setItem(STORAGE.thanks, JSON.stringify(state.thanked));
+  }
+
+  function renderProducts() {
+    ui.productGrid.innerHTML = "";
+    if (state.products.length === 0) {
+      ui.productGrid.innerHTML = "<div class='subtle'>Mahsulotlar yo'q.</div>";
+      return;
+    }
+
+    ui.productGrid.innerHTML = state.products.map((product) => {
+      const unitLabel = product.type === "kg" ? "kg" : "dona";
+      const step = product.type === "kg" ? "0.01" : "1";
+      const unitSelect = product.type === "kg"
+        ? `<select class=\"unit-select\">\n             <option value=\"kg\">kg</option>\n             <option value=\"g\">g</option>\n           </select>`
+        : "";
+      return `
+        <div class="product-card" data-id="${product.id}">
+          <div class="product-thumb">
+            ${product.image ? `<img src="${product.image}" alt="${product.name}" />` : product.name.charAt(0)}
+          </div>
+          <strong>${product.name}</strong>
+          <div class="price-line subtle">${formatPrice(product.price)} / ${unitLabel}</div>
+          <div class="product-input">
+            <input class="qty-input" type="number" step="${step}" placeholder="0" />
+            ${unitSelect}
+            <button class="btn small add-btn">Qo'shish</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderCart() {
+    ui.cartList.innerHTML = "";
+    let total = 0;
+
+    if (state.cart.length === 0) {
+      ui.cartList.innerHTML = "<div class='subtle'>Savat bo'sh.</div>";
+      ui.totalAmount.textContent = formatPrice(0);
+      return;
+    }
+
+    ui.cartList.innerHTML = state.cart.map((item, index) => {
+      total += item.total;
+      const qtyText = item.type === "kg" ? formatWeight(item.qty) : formatNumber(item.qty) + " dona";
+      return `
+        <div class="cart-item">
+          <div class="thumb">
+            ${item.image ? `<img src="${item.image}" alt="${item.name}" />` : item.name.charAt(0)}
+          </div>
+          <div>
+            <strong>${item.name}</strong>
+            <div class="subtle">${qtyText}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="price">${formatPrice(item.total)}</div>
+            <button class="btn secondary small remove-btn" data-index="${index}">O'chirish</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    ui.totalAmount.textContent = formatPrice(total);
+    ui.cartList.querySelectorAll(".remove-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cart.splice(Number(btn.dataset.index), 1);
+        renderCart();
+      });
+    });
+  }
+
+  function generateOrderCode() {
+    const existing = new Set(state.orders.map((o) => o.code));
+    let code = "";
+    while (!code || existing.has(code)) {
+      code = Math.floor(1000 + Math.random() * 90000).toString();
+    }
+    return code;
+  }
+
+  function renderLastCode() {
+    const code = localStorage.getItem(STORAGE.lastOrder) || "";
+    ui.lastCode.textContent = code ? `Oxirgi buyurtma kodi: ${code}` : "";
+  }
+
+  function renderHistory() {
+    if (state.history.length === 0) {
+      ui.historyList.innerHTML = "<div class='subtle'>Kodlar yo'q.</div>";
+      return;
+    }
+    const ordersMap = new Map(state.orders.map((o) => [o.code, o]));
+    ui.historyList.innerHTML = state.history.map((entry) => {
+      const order = ordersMap.get(entry.code);
+      const status = order && order.status === "completed" ? "Berildi" : "Kutilmoqda";
+      return `
+        <div class="history-item">
+          <div>
+            <strong>Kod: ${entry.code}</strong>
+            <div class="meta">${new Date(entry.createdAt).toLocaleString()}</div>
+            <div class="meta">${status}</div>
+          </div>
+          <div class="price">${formatPrice(entry.total)}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function checkCompletedOrders() {
+    const ordersMap = new Map(state.orders.map((o) => [o.code, o]));
+    let newThank = false;
+    state.history.forEach((entry) => {
+      const order = ordersMap.get(entry.code);
+      if (order && order.status === "completed" && !state.thanked.includes(entry.code)) {
+        state.thanked.push(entry.code);
+        newThank = true;
+      }
+    });
+    if (newThank) {
+      saveThanks();
+      ui.thankBox.classList.remove("hidden");
+      setTimeout(() => ui.thankBox.classList.add("hidden"), 6000);
+    }
+  }
+
+  function checkout() {
+    if (state.cart.length === 0) {
+      alert("Savat bo'sh.");
+      return;
+    }
+    const total = state.cart.reduce((sum, item) => sum + item.total, 0);
+    const code = generateOrderCode();
+    const order = {
+      code,
+      items: state.cart.map((item) => ({ ...item })),
+      total,
+      createdAt: new Date().toISOString(),
+      status: "pending"
+    };
+    state.orders.unshift(order);
+    saveOrders();
+    localStorage.setItem(STORAGE.lastOrder, code);
+    state.history.unshift({ code, total, createdAt: order.createdAt });
+    saveHistory();
+    state.cart = [];
+    renderCart();
+    renderLastCode();
+    renderHistory();
+    ui.codeValue.textContent = code;
+    ui.codeBox.classList.remove("hidden");
+  }
+
+  function refreshFromStorage() {
+    const raw = localStorage.getItem(STORAGE.products) || "[]";
+    if (raw !== state.productsRaw) {
+      state.productsRaw = raw;
+      state.products = JSON.parse(raw);
+      renderProducts();
+    }
+    const name = localStorage.getItem(STORAGE.shopName) || "Do'kon";
+    const logo = localStorage.getItem(STORAGE.shopLogo) || "";
+    if (name !== state.shopName || logo !== state.shopLogo) {
+      state.shopName = name;
+      state.shopLogo = logo;
+      ui.shopName.textContent = name;
+      applyLogo(name, logo);
+    }
+    loadOrders();
+    renderHistory();
+    checkCompletedOrders();
+  }
+
+  ui.productGrid.addEventListener("click", (e) => {
+    const addBtn = e.target.closest(".add-btn");
+    if (!addBtn) return;
+    const card = addBtn.closest(".product-card");
+    if (!card) return;
+    const product = state.products.find((p) => p.id === card.dataset.id);
+    if (!product) return;
+    const qtyInput = card.querySelector(".qty-input");
+    const qtyValue = parseFloat(qtyInput.value || 0);
+    if (qtyValue <= 0) {
+      alert("Miqdor kiriting.");
+      return;
+    }
+    let qty = qtyValue;
+    if (product.type === "kg") {
+      const unitSelect = card.querySelector(".unit-select");
+      if (unitSelect && unitSelect.value === "g") {
+        qty = qtyValue / 1000;
+      }
+    } else {
+      qty = Math.round(qtyValue);
+    }
+
+    const existing = state.cart.find((item) => item.productId === product.id);
+    if (existing) {
+      existing.qty += qty;
+      existing.total = existing.qty * existing.price;
+    } else {
+      state.cart.push({
+        productId: product.id,
+        name: product.name,
+        type: product.type,
+        qty,
+        price: product.price,
+        image: product.image,
+        total: product.price * qty
+      });
+    }
+    qtyInput.value = "";
+    renderCart();
+  });
+
+  ui.checkoutBtn.addEventListener("click", checkout);
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === STORAGE.products || e.key === STORAGE.shopName || e.key === STORAGE.shopLogo) {
+      refreshFromStorage();
+    }
+  });
+
+  function init() {
+    loadShop();
+    loadProducts();
+    loadOrders();
+    loadHistory();
+    loadThanks();
+    renderProducts();
+    renderCart();
+    renderLastCode();
+    renderHistory();
+    setInterval(refreshFromStorage, 1500);
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
